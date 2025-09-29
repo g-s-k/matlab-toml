@@ -39,7 +39,9 @@ function str = repr(obj, parent)
       str = reprs{obj + 1};
 
     % numbers
-    case { 'double', 'int64' }
+    case { 'double', 'single', ...
+          'int8', 'int16', 'int32', 'int64', ...
+          'uint8', 'uint16', 'uint32', 'uint64'  }
       if numel(obj) == 1
         str = lower(num2str(obj));
       elseif ndims(obj) == 2 && size(obj, 1) == 1
