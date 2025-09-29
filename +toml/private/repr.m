@@ -35,8 +35,19 @@ function str = repr(obj, parent)
 
     % Booleans
     case 'logical'
-      reprs = {'false', 'true'};
-      str = reprs{obj + 1};
+      if isscalar(obj)
+        str = char(string(obj));
+      elseif ndims(obj) == 2 && size(obj, 1) == 1
+        str = ['[', char(strjoin(string(obj), ", ")), ']'];
+      elseif ndims(obj) == 2 && size(obj, 2) == 1
+        str = ['[[', char(strjoin(string(obj), ", ")), ']]'];
+      else
+        tmp(1, size(obj, 1)) = "";
+        for row = 1:size(obj, 1)
+          tmp(row) = ['[', char(strjoin(string(obj(row, :)), ", ")), ']'];
+        end
+        str = ['[', char(strjoin(tmp, ', ')), ']'];
+      end
 
     % numbers
     case { 'double', 'int64' }
