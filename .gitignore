@@ -4,3 +4,6 @@
 
 .input.toml
 .output.toml
+
+*.asv
+*.m~
