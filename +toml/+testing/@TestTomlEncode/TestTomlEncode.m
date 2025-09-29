@@ -55,4 +55,27 @@ classdef TestTomlEncode < matlab.unittest.TestCase
 
   end
 
+  properties (TestParameter)
+    logicalArrayInput = { ...
+      true; ...
+      [true, false]; ...
+      [false; true]; ...
+    }
+
+    logicalArrayResult = { ...
+      sprintf("key = true\n"); ...
+      sprintf("key = [true, false]\n"); ...
+      sprintf("key = [[false, true]]\n"); ...
+    }
+  end
+
+
+  methods (Test, ParameterCombination='sequential')
+    function testLogicalArray(testCase, logicalArrayInput, logicalArrayResult)
+      testValue = toml.encode(struct('key', logicalArrayInput));
+
+      testCase.verifyEqual(testValue, logicalArrayResult);
+    end
+  end
+
 end
